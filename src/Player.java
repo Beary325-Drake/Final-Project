@@ -169,8 +169,7 @@ public class Player extends Character
                     counter += 1;
                 }
 
-                int choice = keyboard.nextInt();
-                keyboard.nextLine();
+                int choice = InputHelper.readInt(keyboard);
 
                 if (choice > 0 && choice <= canUnlock.size())
                 {
@@ -210,8 +209,7 @@ public class Player extends Character
             System.out.println("No more locations, you have completed the game!");
         }
 
-        int choice = keyboard.nextInt();
-        keyboard.nextLine();
+        int choice = InputHelper.readInt(keyboard);
         if (choice > 0 && choice <= currentLocation.getLocations().size())
         {
             setCurrentLocation(currentLocation.getLocations().get(choice - 1));

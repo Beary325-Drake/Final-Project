@@ -33,7 +33,7 @@ public class Game {
                     System.out.println("Thank you for playing!");
                     break;
                 default:
-                    System.out.println("Please enter a valid integer. Ex: '1', or '2'");
+                    System.out.println("Please enter an integer:");
             }
         }
         input.close();
@@ -231,8 +231,7 @@ public class Game {
         while (true)
         {
             player.printSkillOptions();
-            int choice = input.nextInt();
-            input.nextLine();
+            int choice = InputHelper.readInt(input);
             if (0 < choice && choice <= player.getUnlockedSkills().size())
             {
                 chosenSkill = player.getUnlockedSkills().get(choice - 1);
