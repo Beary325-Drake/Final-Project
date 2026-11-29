@@ -58,18 +58,20 @@ public class Game {
         player.setSkillTree(createPlayerSkillTree());
         // the root skill starts unlocked, so add it to the list the player picks from in combat
         player.getUnlockedSkills().add(player.getSkillTree().getRoot().getSkill());
+        int counter = 1;
         while (true)
             {
                 player.setMana(player.getMaxMana());
-                for (int i = 0; i < 1; i++)
+                for (int i = 0; i < counter; i++)
                 {
-                    combat();
+                    combat(i + 1);
                 }
                 if (player.getCurrentLocation().getLocations().size() == 0)
                 {
                     System.out.println("You have reached all locations, good job " + player.getName());
                     break;
                 }    
+                counter += 1;
                 player.progressLocation(input);
             }
             
@@ -83,18 +85,29 @@ public class Game {
      */
     private static Location createLocations()
     {
+        Creature goblin = new Creature("Goblin", 30, 6, 0);
+        Creature goblinStrong = new Creature("Powerful Goblin", 45, 8, 0);
+
         Location forest = new Location("Forest", "A forest with weak enemies and trees");
+        forest.addSpawn(goblin);
         Location cave = new Location("Cave", "A cave, filled with rocks and stones");
+        cave.addSpawn(goblin);
         Location mountain = new Location("Mountain", "A frigid mountain peak");
+        mountain.addSpawn(goblin);
         
         Location deepCave = new Location("Deep Cave", "A deep cave, near the bottom of the earth");
+        deepCave.addSpawn(goblinStrong);
         Location glacier = new Location("Glacier", "A impossibly tall cliff face of ice");
+        glacier.addSpawn(goblinStrong);
         Location testPlace = new Location("Secret Place", "Oooooh a secret");
+        testPlace.addSpawn(goblinStrong);
         
         cave.addLocation(deepCave);
         deepCave.addLocation(testPlace);
         mountain.addLocation(glacier);
         glacier.addLocation(testPlace);
+
+        testPlace.addLocation(testPlace);
 
         forest.addLocation(cave);
         forest.addLocation(mountain);
@@ -146,10 +159,10 @@ public class Game {
     /**
      * initiates combat with some number of enemies
      */
-    private static void combat()
+    private static void combat(int enemyCount)
     {
         System.out.println("Combat has begun!");
-        createEnemies(1);
+        createEnemies(enemyCount);
         while (player.isAlive() && enemyList.size() > 0)
         {
             combatTurn();
@@ -277,11 +290,7 @@ public class Game {
     {
         for (int i = 0; i < count; i++)
         {
-
-            /*
-            TODO: once we have locations set up with enemy spawn pools, make it choose a random enemy from the pool
-            */
-            Creature enemy = new Creature("Goblin", 30, 6, 0);
+            Creature enemy = player.getCurrentLocation().randomCreature();
             enemyList.add(enemy);
         }
     }
