@@ -45,7 +45,7 @@ public class Game {
     private static void play () {
         System.out.println("What is the name of your hero: ");
         String characterName = input.next().trim();
-        Object[] playerStats = PlayerApi.getPlayerById(1);
+        Object[] playerStats = GameApi.PlayerRepository.getPlayerById(1);
         player = new Player(
                 (int) playerStats[0],
                 (int) playerStats[1],

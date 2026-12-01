@@ -110,8 +110,12 @@ public class GameDatabase {
                     "armor INTEGER NOT NULL " +
                     ")";
                     statement.executeUpdate(sql_creatures);
+
+            /* Table 6: Status Effects Table 
+            (TEMP IDEA, only add if neccessary.)
+            */
             
-            /* Table 6: Player Table */
+            /* Table 7: Player Table */
             statement.executeUpdate("DROP TABLE IF EXISTS player");
             String sql_player = "CREATE TABLE player (" +
                     "id INTEGER PRIMARY KEY, " +
@@ -205,16 +209,16 @@ public class GameDatabase {
             
             // Snowfield monsters (Snowfield tag: "3")
             /* (TODO: IMPLEMENT STAT BLOCKS)
-            statement.executeUpdate("insert into creature values(21, 'Angry Snowman', '20', '5', '0', '3')");        // High % Chance (Stun skill every other turn)
-            statement.executeUpdate("insert into creature values(22), 'Redcap Goblin', '<40>', '<25>', '<0>', '3')"); // High % Chance
-            statement.executeUpdate("insert into creature values(23, 'Fae', '50', '15', '0', '3')");                 // High % Chance (Half all incoming damage Skill (3 Duration))
-            statement.executeUpdate("insert into creature values(24, '<Creature>', '<maxhp>', '<atk>', '<armor>', '3')"); // Med % Chance
+            statement.executeUpdate("insert into creature values(21, 'Angry Snowman', '20', '5', '0', '3')");      // High % Chance (Stun skill every other turn)
+            statement.executeUpdate("insert into creature values(22), 'Jack Frost', '<40>', '<25>', '<0>', '3')"); // High % Chance
+            statement.executeUpdate("insert into creature values(23, 'Fae', '50', '15', '0', '3')");               // High % Chance (Half all incoming damage Skill (3 Duration))
+            statement.executeUpdate("insert into creature values(24, '<White Fox>', '<maxhp>', '<atk>', '<armor>', '3')"); // Med % Chance
             statement.executeUpdate("insert into creature values(25, '<Creature>', '<maxhp>', '<atk>', '<armor>', '3')"); // Med % Chance
             statement.executeUpdate("insert into creature values(26, '<Creature>', '<maxhp>', '<atk>', '<armor>', '3')"); // Med % Chance
             statement.executeUpdate("insert into creature values(27, '<Creature>', '<maxhp>', '<atk>', '<armor>', '3')"); // Low % Chance
             statement.executeUpdate("insert into creature values(28, '<Creature>', '<maxhp>', '<atk>', '<armor>', '3')"); // Low % Chance
             statement.executeUpdate("insert into creature values(29, '<Creature>', '<maxhp>', '<atk>', '<armor>', '3')"); // Low % Chance
-            statement.executeUpdate("insert into creature values(30, '', '<maxhp>', '<atk>', '<armor>', '3')"); // Very Low % chance
+            statement.executeUpdate("insert into creature values(30, 'Wendigo', '200', '10', '2', '3')"); // Very Low % chance (Self heal passive skill)
 
             statement.executeUpdate("insert into creature values(103, 'The Winter Shogun', '150', '20', '5', '3')"); // BOSS 
             */
