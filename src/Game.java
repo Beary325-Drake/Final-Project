@@ -87,11 +87,15 @@ public class Game {
     {
         Creature goblin = new Creature("Goblin", 30, 6, 0);
         Creature goblinStrong = new Creature("Powerful Goblin", 45, 8, 0);
+        Skill heal = new Skill("Goblin Heal", Skill.SkillType.HEAL, -1, 5, 0, 0);
+        goblinStrong.addSkill(heal);
+        goblin.addSkill(heal);
 
         Location forest = new Location("Forest", "A forest with weak enemies and trees");
         forest.addSpawn(goblin);
         Location cave = new Location("Cave", "A cave, filled with rocks and stones");
         cave.addSpawn(goblin);
+        cave.addSpawn(goblinStrong);
         Location mountain = new Location("Mountain", "A frigid mountain peak");
         mountain.addSpawn(goblin);
         

@@ -25,7 +25,6 @@ public class Creature extends Character {
     }
     
     // Resets creature IDs at the start of each round
-    // TODO: (Later Implementation) Make companions function differently between combats, should be different from monsters and bosses.
     // (Maybe they get their own system for it?)
     public static void resetIds() 
     {

@@ -49,6 +49,14 @@ public class Skill
         this.setUnlocked(false);
     }
 
+    /**
+     * copy constructor, makes an independent copy of a skill so that characters don't share cooldowns
+     */
+    public Skill(Skill other)
+    {
+        this(other.getName(), other.getSkillType(), other.getCost(), other.getPower(), other.getMaxCooldown(), other.getDuration());
+    }
+
     public void setDuration(int duration)
     {
         this.duration = duration;

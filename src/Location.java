@@ -23,7 +23,18 @@ public class Location
         Random rand = new Random();
         int randIndex = Math.clamp(rand.nextInt(spawnList.size()), 0, spawnList.size());
         Creature chosen = spawnList.get(randIndex);
-        return new Creature(chosen.getName(), chosen.getHealth(), chosen.getDamage(), chosen.getArmor());
+        Creature copy = new Creature(chosen.getName(), chosen.getHealth(), chosen.getDamage(), chosen.getArmor());
+
+        // the constructor already gives the copy its own basic attack, so copy over every other skill the template has
+        Skill basicAttack = chosen.getSkillTree().getRoot().getSkill();
+        for (Skill skill : chosen.getUnlockedSkills())
+        {
+            if (skill != basicAttack)
+            {
+                copy.addSkill(new Skill(skill));
+            }
+        }
+        return copy;
     }
 
     public void addLocation(Location newLocation)
