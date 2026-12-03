@@ -28,7 +28,7 @@ public final class GameApi {
     try (Connection connection = DriverManager.getConnection(DATABASE_URL)) {
         // Pass 1: create all Location objects.
         String locationSql =
-            "SELECT id, name, description FROM location ORDER BY id";
+            "SELECT id, name, description, encounters FROM location ORDER BY id";
 
         try (PreparedStatement statement = connection.prepareStatement(locationSql);
              ResultSet results = statement.executeQuery()) {
@@ -36,7 +36,8 @@ public final class GameApi {
                 int id = results.getInt("id");
                 locations.put(id, new Location(
                     results.getString("name"),
-                    results.getString("description")
+                    results.getString("description"),
+                    results.getInt("encounters")
                 ));
             }
         }
@@ -104,7 +105,7 @@ public final class GameApi {
 
                 Location.Rarity rarity;
                 try {
-                    rarity = Location.Rarity.fromDatabaseValue(rarityValue);
+                rarity = Location.Rarity.valueOf(rarityValue.trim());
                 } catch (IllegalArgumentException e) {
                     throw new SQLException("Unknown creature rarity: " + rarityValue, e);
                 }
