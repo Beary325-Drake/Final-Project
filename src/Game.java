@@ -77,7 +77,14 @@ public class Game {
                     System.out.println("You have reached all locations, good job " + player.getName());
                     break;
                 }    
-                player.progressLocation(input);
+                if (player.isAlive())
+                {
+                    player.progressLocation(input);
+                }
+                else
+                {
+                    break;
+                }
             }
             
     }
