@@ -62,7 +62,7 @@ public class GameDatabase {
             /* Table 3: Skill Table
              * power is the effect it has on a creature's healthbar. (Value for how much HP damaged, or HP healed)
              * cost is how much mana it takes to use
-             * cooldown is how many turns before the player/creature can cast this again (0 means its ready for casting)
+             * type is an integer index that accesses the SkillType enum, go look at that to find what number it should be (starts at 0)
              * maxcooldown is how long the player/creature must wait after they use the skill before they can cast it again.
              * duration is how long the skill lasts (0 if an instant skill like heal, attack, or offensive magic)
              * effect dictates what buff or debuff is inflicted when the skill is used.
@@ -73,6 +73,7 @@ public class GameDatabase {
             String sql_skills = "CREATE TABLE skill (" +
                     "id INTEGER PRIMARY KEY, " +
                     "name TEXT NOT NULL, " +
+                    "type INTEGER NOT NULL, " +
                     "power INTEGER NOT NULL, " +
                     "cost INTEGER NOT NULL, " +
                     "maxcooldown INTEGER NOT NULL, " +       
@@ -166,34 +167,33 @@ public class GameDatabase {
             statement.executeUpdate("insert into locationconnection values(5, 7)");
             
             // ------------------------------
-            
             // SKILLS:
-            //                                                id      name            power  cost  cooldown duration parent
-            statement.executeUpdate("insert into skill values(1,    'attack',         10,   0,    0,    0,    1)"); // Universal to all creatures & players
-            statement.executeUpdate("insert into skill values(2,    'heavy attack',   15,   1,    1,    0,    1)");
-            statement.executeUpdate("insert into skill values(3,    'attack',         10,   0,    0,    0,    1)"); 
-            statement.executeUpdate("insert into skill values(4,    'attack',         10,   0,    0,    0,    1)"); 
-            statement.executeUpdate("insert into skill values(5,    'attack',         10,   0,    0,    0,    1)"); 
-            statement.executeUpdate("insert into skill values(6,    'attack',         10,   0,    0,    0,    1)"); 
-            statement.executeUpdate("insert into skill values(7,    'attack',         10,   0,    0,    0,    1)"); 
-            statement.executeUpdate("insert into skill values(8,    'attack',         10,   0,    0,    0,    1)"); 
-            statement.executeUpdate("insert into skill values(9,    'attack',         10,   0,    0,    0,    1)"); 
-            statement.executeUpdate("insert into skill values(10,   'attack',         10,   0,    0,    0,    1)");
-            statement.executeUpdate("insert into skill values(11,   'attack',         10,   0,    0,    0,    1)");
-            statement.executeUpdate("insert into skill values(12,   'attack',         10,   0,    0,    0,    1)");
-            statement.executeUpdate("insert into skill values(13,   'attack',         10,   0,    0,    0,    1)");
-            statement.executeUpdate("insert into skill values(14,   'attack',         10,   0,    0,    0,    1)");
-            statement.executeUpdate("insert into skill values(15,   'attack',         10,   0,    0,    0,    1)");
-            statement.executeUpdate("insert into skill values(16,   'attack',         10,   0,    0,    0,    1)");
-            statement.executeUpdate("insert into skill values(17,   'attack',         10,   0,    0,    0,    1)");
-            statement.executeUpdate("insert into skill values(18,   'attack',         10,   0,    0,    0,    1)");
-            statement.executeUpdate("insert into skill values(19,   'attack',         10,   0,    0,    0,    1)");
-            statement.executeUpdate("insert into skill values(20,   'attack',         10,   0,    0,    0,    1)");
-            statement.executeUpdate("insert into skill values(21,   'attack',         10,   0,    0,    0,    1)");
-            statement.executeUpdate("insert into skill values(22,   'attack',         10,   0,    0,    0,    1)");
-            statement.executeUpdate("insert into skill values(23,   'attack',         10,   0,    0,    0,    1)");
-            statement.executeUpdate("insert into skill values(24,   'attack',         10,   0,    0,    0,    1)");
-            statement.executeUpdate("insert into skill values(25,   'attack',         10,   0,    0,    0,    1)");
+            //                                                id      name           type      power    cost   cooldown  length  parent
+            statement.executeUpdate("insert into skill values(1,    'attack',         0,       10,       0,      0,      0,      1)"); // Universal to all creatures & players
+            statement.executeUpdate("insert into skill values(2,    'heavy attack',   0,       15,       1,      1,      0,      1)");
+            statement.executeUpdate("insert into skill values(3,    'attack',         0,       10,       0,      0,      0,      1)"); 
+            statement.executeUpdate("insert into skill values(4,    'attack',         0,       10,       0,      0,      0,      1)"); 
+            statement.executeUpdate("insert into skill values(5,    'attack',         0,       10,       0,      0,      0,      1)"); 
+            statement.executeUpdate("insert into skill values(6,    'attack',         0,       10,       0,      0,      0,      1)"); 
+            statement.executeUpdate("insert into skill values(7,    'attack',         0,       10,       0,      0,      0,      1)"); 
+            statement.executeUpdate("insert into skill values(8,    'attack',         0,       10,       0,      0,      0,      1)"); 
+            statement.executeUpdate("insert into skill values(9,    'attack',         0,       10,       0,      0,      0,      1)"); 
+            statement.executeUpdate("insert into skill values(10,   'attack',         0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(11,   'attack',         0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(12,   'attack',         0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(13,   'attack',         0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(14,   'attack',         0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(15,   'attack',         0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(16,   'attack',         0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(17,   'attack',         0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(18,   'attack',         0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(19,   'attack',         0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(20,   'attack',         0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(21,   'attack',         0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(22,   'attack',         0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(23,   'attack',         0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(24,   'attack',         0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(25,   'attack',         0,       10,       0,      0,      0,      1)");
             
             // ------------------------------
             // CREATURE TEMPLATES:
