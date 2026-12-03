@@ -65,20 +65,18 @@ public class Game {
         player.setSkillTree(createPlayerSkillTree());
         // the root skill starts unlocked, so add it to the list the player picks from in combat
         player.getUnlockedSkills().add(player.getSkillTree().getRoot().getSkill());
-        int counter = 1;
         while (true)
             {
                 player.setMana(player.getMaxMana());
-                for (int i = 0; i < counter; i++)
+                for (int i = 0; i < 8; i++)
                 {
-                    combat(i + 1);
+                    combat((i / 3) + 1);
                 }
                 if (player.getCurrentLocation().getLocations().size() == 0)
                 {
                     System.out.println("You have reached all locations, good job " + player.getName());
                     break;
                 }    
-                counter += 1;
                 player.progressLocation(input);
             }
             
