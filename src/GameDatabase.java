@@ -169,32 +169,32 @@ public class GameDatabase {
             
             // ------------------------------
             // SKILLS:
-            //                                                id      name           type      power    cost   cooldown  length  parent
-            statement.executeUpdate("insert into skill values(1,    'attack',         0,       10,       0,      0,      0,      1)"); // Universal to all creatures & players
-            statement.executeUpdate("insert into skill values(2,    'heavy attack',   0,       15,       1,      1,      0,      1)");
-            statement.executeUpdate("insert into skill values(3,    'attack',         0,       10,       0,      0,      0,      1)"); 
-            statement.executeUpdate("insert into skill values(4,    'attack',         0,       10,       0,      0,      0,      1)"); 
-            statement.executeUpdate("insert into skill values(5,    'attack',         0,       10,       0,      0,      0,      1)"); 
-            statement.executeUpdate("insert into skill values(6,    'attack',         0,       10,       0,      0,      0,      1)"); 
-            statement.executeUpdate("insert into skill values(7,    'attack',         0,       10,       0,      0,      0,      1)"); 
-            statement.executeUpdate("insert into skill values(8,    'attack',         0,       10,       0,      0,      0,      1)"); 
-            statement.executeUpdate("insert into skill values(9,    'attack',         0,       10,       0,      0,      0,      1)"); 
-            statement.executeUpdate("insert into skill values(10,   'attack',         0,       10,       0,      0,      0,      1)");
-            statement.executeUpdate("insert into skill values(11,   'attack',         0,       10,       0,      0,      0,      1)");
-            statement.executeUpdate("insert into skill values(12,   'attack',         0,       10,       0,      0,      0,      1)");
-            statement.executeUpdate("insert into skill values(13,   'attack',         0,       10,       0,      0,      0,      1)");
-            statement.executeUpdate("insert into skill values(14,   'attack',         0,       10,       0,      0,      0,      1)");
-            statement.executeUpdate("insert into skill values(15,   'attack',         0,       10,       0,      0,      0,      1)");
-            statement.executeUpdate("insert into skill values(16,   'attack',         0,       10,       0,      0,      0,      1)");
-            statement.executeUpdate("insert into skill values(17,   'attack',         0,       10,       0,      0,      0,      1)");
-            statement.executeUpdate("insert into skill values(18,   'attack',         0,       10,       0,      0,      0,      1)");
-            statement.executeUpdate("insert into skill values(19,   'attack',         0,       10,       0,      0,      0,      1)");
-            statement.executeUpdate("insert into skill values(20,   'attack',         0,       10,       0,      0,      0,      1)");
-            statement.executeUpdate("insert into skill values(21,   'attack',         0,       10,       0,      0,      0,      1)");
-            statement.executeUpdate("insert into skill values(22,   'attack',         0,       10,       0,      0,      0,      1)");
-            statement.executeUpdate("insert into skill values(23,   'attack',         0,       10,       0,      0,      0,      1)");
-            statement.executeUpdate("insert into skill values(24,   'attack',         0,       10,       0,      0,      0,      1)");
-            statement.executeUpdate("insert into skill values(25,   'attack',         0,       10,       0,      0,      0,      1)");
+            //                                                id      name               type      power    cost   cooldown  length  parent
+            statement.executeUpdate("insert into skill values(1,    'attack',               0,       10,       0,      0,      0,      1)"); // Universal to all creatures & player
+            statement.executeUpdate("insert into skill values(2,    'heavy attack',         0,       15,       1,      1,      0,      1)");
+            statement.executeUpdate("insert into skill values(3,    'cleaving strike',      0,       20,       2,      4,      0,      2)"); 
+            statement.executeUpdate("insert into skill values(4,    'vorpal slash',         0,       35,       4,      4,      0,      3)");
+            statement.executeUpdate("insert into skill values(5,    'mana theft',           0,       5,        -2,     3,      0,      2)"); 
+            statement.executeUpdate("insert into skill values(6,    'heal',                 1,       15,       1,      2,      0,      1)"); 
+            statement.executeUpdate("insert into skill values(7,    'greater heal',         1,       35,       2,      6,      0,      6)"); 
+            statement.executeUpdate("insert into skill values(8,    'resistance',           2,       40,       2,      6,      4,      6)"); 
+            statement.executeUpdate("insert into skill values(9,    'strength',             3,       15,       2,      6,      4,      6)"); 
+            statement.executeUpdate("insert into skill values(10,   'rejuvenate',           2,       10,       -2,     3,      4,      6)");
+            statement.executeUpdate("insert into skill values(11,   'bulwark',              2,       75,       3,      10,     4,      8)");
+            statement.executeUpdate("insert into skill values(12,   'empower',              3,       25,       3,      10,     4,      9)");
+            statement.executeUpdate("insert into skill values(13,   'attack',               0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(14,   'attack',               0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(15,   'attack',               0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(16,   'attack',               0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(17,   'attack',               0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(18,   'attack',               0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(19,   'attack',               0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(20,   'attack',               0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(21,   'attack',               0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(22,   'attack',               0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(23,   'attack',               0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(24,   'attack',               0,       10,       0,      0,      0,      1)");
+            statement.executeUpdate("insert into skill values(25,   'attack',               0,       10,       0,      0,      0,      1)");
             
             // ------------------------------
             // CREATURE TEMPLATES:
@@ -202,6 +202,7 @@ public class GameDatabase {
             // PLACEHOLDER statement.executeUpdate("insert into creaturetemplate values(<id>, '<Creature>', '<maxhp>', '<atk>', '<armor>', '<location>')");
 
             // Forest monsters (Forest tag: "1")            
+<<<<<<< HEAD
             statement.executeUpdate("insert into creaturetemplate values(1, 'COMMON',     'Goblin',           30,   5,    0,  1)"); // High % chance
             statement.executeUpdate("insert into creaturetemplate values(2, 'COMMON',     'Faeling',          25,   10,   0,  1)"); // High % chance (heal skill?)
             statement.executeUpdate("insert into creaturetemplate values(3, 'COMMON',     'Wolf',             30,   8,    0,  1)"); // High % chance
@@ -212,11 +213,24 @@ public class GameDatabase {
             statement.executeUpdate("insert into creaturetemplate values(8, 'RARE',       'Rampaging Bear',   50,   15,   -3, 1)"); // Low % chance
             statement.executeUpdate("insert into creaturetemplate values(9, 'RARE',       'Big Rock',         25,   0,    5,  1)"); // Low % chance (Damage skill?)
             statement.executeUpdate("insert into creaturetemplate values(10, 'ULTRA_RARE', 'The Great Oak',   100,  1,    3,  1)"); // VERY Low % chance (maybe skill?)
+=======
+            statement.executeUpdate("insert into creaturetemplate values(1,     'COMMON',     'Goblin',           30,     5,      0,      1)");   // High % chance
+            statement.executeUpdate("insert into creaturetemplate values(2,     'COMMON',     'Faeling',          25,     10,     0,      1)"); // High % chance (heal skill?)
+            statement.executeUpdate("insert into creaturetemplate values(3,     'COMMON',     'Wolf',             30,     8,      0,      1)");     // High % chance
+            statement.executeUpdate("insert into creaturetemplate values(4,     'UNCOMMON',   'Bandit',           25,     10,     1,      1)");  // Med % chance
+            statement.executeUpdate("insert into creaturetemplate values(5,     'UNCOMMON',   'Ent',              35,     5,      1,      1)");      // Med % chance
+            statement.executeUpdate("insert into creaturetemplate values(6,     'UNCOMMON',   'Squirrel',         5,      2,      0,      1)");  // Med % chance
+            statement.executeUpdate("insert into creaturetemplate values(7,     'RARE',       'Evil Druid',       50,     10,     1,      1)");      // Low % chance (Debuff skill?)
+            statement.executeUpdate("insert into creaturetemplate values(8,     'RARE',       'Rampaging Bear',   50,     15,     -3,     1)"); // Low % chance
+            statement.executeUpdate("insert into creaturetemplate values(9,     'RARE',       'Big Rock',         25,     0,      5,      1)");         // Low % chance (Damage skill?)
+            statement.executeUpdate("insert into creaturetemplate values(10,    'ULTRA_RARE', 'The Great Oak',    100,    1,      3,      1)"); // VERY Low % chance (maybe skill?)
+>>>>>>> aa3120d16199041d673f69e201f08bf7f0d59f53
             
-            statement.executeUpdate("insert into creaturetemplate values(101, 'BOSS', 'Eledraiel, The Forest Warlord', 100, 25, 2, 1)"); // BOSS (Spawns on last combat)
+            statement.executeUpdate("insert into creaturetemplate values(101,   'BOSS',       'Eledraiel, The Forest Warlord', 100,    25,     2,      1)"); // BOSS (Spawns on last combat)
 
             // Desert monsters (Desert tag: "2")
             
+<<<<<<< HEAD
             statement.executeUpdate("insert into creaturetemplate values(11, 'COMMON',     'Desert Bandit',    40,   20,   5,  2)"); // High % chance
             statement.executeUpdate("insert into creaturetemplate values(12, 'COMMON',     'Sand Elemental',   30,   25,   3,  2)"); // High % chance
             statement.executeUpdate("insert into creaturetemplate values(13, 'COMMON',     'Snake',            20,   5,    6,  2)"); // High % chance (Poison Skill)
@@ -227,10 +241,23 @@ public class GameDatabase {
             statement.executeUpdate("insert into creaturetemplate values(18, 'RARE',       'Wealthy Merchant', 75,   0,    8,  2)"); // Low % chance (Summon Enemy Skill)
             statement.executeUpdate("insert into creaturetemplate values(19, 'RARE',       'Rock Golem',       75,   20,   10, 2)"); // Low % chance
             statement.executeUpdate("insert into creaturetemplate values(20, 'ULTRA_RARE', 'Anubis',           400,  10,   5,  2)");  // VERY Low % chance (DoT Skill//Weakness Skill)
+=======
+            statement.executeUpdate("insert into creaturetemplate values(11,    'COMMON',     'Desert Bandit',    40,     20,     5,      2)");  // High % chance
+            statement.executeUpdate("insert into creaturetemplate values(12,    'COMMON',     'Sand Elemental',   30,     25,     3,      2)"); // High % chance
+            statement.executeUpdate("insert into creaturetemplate values(13,    'COMMON',     'Snake',            20,     5,      6,      2)");            // High % chance (Poison Skill)
+            statement.executeUpdate("insert into creaturetemplate values(14,    'UNCOMMON',   'Baby Sandworm',    40,     5,      10,     2)");   // Med % chance
+            statement.executeUpdate("insert into creaturetemplate values(15,    'UNCOMMON',   'Desert Brawler',   100,    30,     0,      2)"); // Med % chance
+            statement.executeUpdate("insert into creaturetemplate values(16,    'UNCOMMON',   'Mummy',            50,     10,     4,      2)");           // Med % chance
+            statement.executeUpdate("insert into creaturetemplate values(17,    'RARE',       'Sphinx',           65,     10,     10,     2)");         // Low % chance
+            statement.executeUpdate("insert into creaturetemplate values(18,    'RARE',       'Wealthy Merchant', 75,     0,      8,      2)"); // Low % chance (Summon Enemy Skill)
+            statement.executeUpdate("insert into creaturetemplate values(19,    'RARE',       'Rock Golem',       75,     20,     10,     2)");     // Low % chance
+            statement.executeUpdate("insert into creaturetemplate values(20,    'ULTRA_RARE', 'Anubis',           400,    10,     5,      2)"); // VERY Low % chance (DoT Skill//Weakness Skill)
+>>>>>>> aa3120d16199041d673f69e201f08bf7f0d59f53
 
-            statement.executeUpdate("insert into creaturetemplate values(102, 'BOSS', 'Erebus, Mother of all Sandworms', 250, 90, 10, 2)"); // BOSS (spawns on last combat) (Attacks Once every 2 Turns)
+            statement.executeUpdate("insert into creaturetemplate values(102,   'BOSS',       'Erebus, Mother of all Sandworms', 250,    90,     10,     2)"); // BOSS (spawns on last combat) (Attacks Once every 2 Turns)
             
             // Snowfield monsters (Snowfield tag: "3")
+<<<<<<< HEAD
             statement.executeUpdate("insert into creaturetemplate values(21, 'COMMON',     'Angry Snowman',    20,   5,  0, 3)");  // High % Chance (Stun skill every other turn)
             statement.executeUpdate("insert into creaturetemplate values(22, 'COMMON',     'Jack Frost',       40,   25, 0, 3)");  // High % Chance
             statement.executeUpdate("insert into creaturetemplate values(23, 'COMMON',     'Fae',              50,   15, 0, 3)");  // High % Chance (Half all incoming damage Skill (3 Duration))
@@ -244,46 +271,62 @@ public class GameDatabase {
 
             statement.executeUpdate("insert into creaturetemplate values(103, 'BOSS', 'The Winter Shogun', 150, 20, 5, 3)"); // BOSS ''
             /* TODO: Finish the creature templates.
-            // Cavern monsters (Cave tag: "4")
-            statement.executeUpdate("insert into creaturetemplate values(31, 'COMMON',     '<creature>',       <maxhp>, <atk>, <armor>, 4)"); // High % Chance
-            statement.executeUpdate("insert into creaturetemplate values(32, 'COMMON',     '<creature>',       <maxhp>, <atk>, <armor>, 4)"); // High % Chance
-            statement.executeUpdate("insert into creaturetemplate values(33, 'COMMON',     '<creature>',       <maxhp>, <atk>, <armor>, 4)"); // High % Chance
-            statement.executeUpdate("insert into creaturetemplate values(34, 'UNCOMMON',   '<creature>',       <maxhp>, <atk>, <armor>, 4)"); // Med % Chance
-            statement.executeUpdate("insert into creaturetemplate values(35, 'UNCOMMON',   '<creature>',       <maxhp>, <atk>, <armor>, 4)"); // Med % Chance
-            statement.executeUpdate("insert into creaturetemplate values(36, 'UNCOMMON',   '<creature>',       <maxhp>, <atk>, <armor>, 4)"); // Med % Chance
-            statement.executeUpdate("insert into creaturetemplate values(37, 'RARE',       '<creature>',       <maxhp>, <atk>, <armor>, 4)"); // Low % Chance
-            statement.executeUpdate("insert into creaturetemplate values(38, 'RARE',       '<creature>',       <maxhp>, <atk>, <armor>, 4)"); // Low % Chance
-            statement.executeUpdate("insert into creaturetemplate values(39, 'RARE',       '<creature>',       <maxhp>, <atk>, <armor>, 4)"); // Low % Chance
-            statement.executeUpdate("insert into creaturetemplate values(40, 'ULTRA_RARE', '<creature>',       <maxhp>, <atk>, <armor>, 4)"); // VERY Low % Chance
+=======
+            /* TODO: Finish the creature templates.
+            statement.executeUpdate("insert into creaturetemplate values(21,    'COMMON',     'Angry Snowman',    20,     5,      0,      3)");      // High % Chance (Stun skill every other turn)
+            statement.executeUpdate("insert into creaturetemplate values(22,    'COMMON',     'Jack Frost',       40,     25,     0,      3)"); // High % Chance
+            statement.executeUpdate("insert into creaturetemplate values(23,    'COMMON',     'Fae',              50,     15,     0,      3)");               // High % Chance (Half all incoming damage Skill (3 Duration))
+            statement.executeUpdate("insert into creaturetemplate values(24,    'UNCOMMON',   'White Fox',        20,     20,     0,      3)"); // Med % Chance
+            statement.executeUpdate("insert into creaturetemplate values(25,    'UNCOMMON',   'Snow Wolf',        20,     25,     0,      3)"); // Med % Chance
+            statement.executeUpdate("insert into creaturetemplate values(26,    'UNCOMMON',   'Snow Goon',        45,     15,     0,      3)"); // Med % Chance
+            statement.executeUpdate("insert into creaturetemplate values(27,    'RARE',       '<Creature>',       <maxhp>, <atk>,  0,      3)"); // Low % Chance
+            statement.executeUpdate("insert into creaturetemplate values(28,    'RARE',       '<Creature>',       <maxhp>, <atk>,  0,      3)"); // Low % Chance
+            statement.executeUpdate("insert into creaturetemplate values(29,    'RARE',       '<Creature>',       <maxhp>, <atk>,  0,      3)"); // Low % Chance
+            statement.executeUpdate("insert into creaturetemplate values(30,    'ULTRA_RARE', 'Wendigo',          200,    10,     2,      3)"); // Very Low % chance (Self heal passive skill)
 
-            statement.executeUpdate("insert into creaturetemplate values(104, 'BOSS', '<creature>', <maxhp>, <atk>, <armor>, 4)");
+            statement.executeUpdate("insert into creaturetemplate values(103,   'BOSS',       'The Winter Shogun', 150,    20,     5,      3)"); // BOSS ''
+
+>>>>>>> aa3120d16199041d673f69e201f08bf7f0d59f53
+            // Cavern monsters (Cave tag: "4")
+            statement.executeUpdate("insert into creaturetemplate values(31,    'COMMON',     'Cave Creep',       45,     30,     0,      4)"); // High % Chance
+            statement.executeUpdate("insert into creaturetemplate values(32,    'COMMON',     'Gremlin',          20,     35,     10,     4)"); // High % Chance
+            statement.executeUpdate("insert into creaturetemplate values(33,    'COMMON',     'Bat',              5,      4,      0,      4)"); // High % Chance
+            statement.executeUpdate("insert into creaturetemplate values(34,    'UNCOMMON',   'Giant Bat',        50,     40,     0,      4)"); // Med % Chance
+            statement.executeUpdate("insert into creaturetemplate values(35,    'UNCOMMON',   'Stone Golem',      30,     20,     20,     4)"); // Med % Chance
+            statement.executeUpdate("insert into creaturetemplate values(36,    'UNCOMMON',   '<creature>',       <maxhp>, <atk>,  <armor>, 4)"); // Med % Chance
+            statement.executeUpdate("insert into creaturetemplate values(37,    'RARE',       '<creature>',       <maxhp>, <atk>,  <armor>, 4)"); // Low % Chance
+            statement.executeUpdate("insert into creaturetemplate values(38,    'RARE',       '<creature>',       <maxhp>, <atk>,  <armor>, 4)"); // Low % Chance
+            statement.executeUpdate("insert into creaturetemplate values(39,    'RARE',       '<creature>',       <maxhp>, <atk>,  <armor>, 4)"); // Low % Chance
+            statement.executeUpdate("insert into creaturetemplate values(40,    'ULTRA_RARE', '500 Spiders',      500,    5,      0,      4)"); // VERY Low % Chance
+
+            statement.executeUpdate("insert into creaturetemplate values(104,   'BOSS',       '<creature>',       <maxhp>, <atk>,  <armor>, 4)");
 
             // The Burning City's Monsters (City tag: "5")
-            statement.executeUpdate("insert into creaturetemplate values(56, 'COMMON',   '<creature>', <maxhp>, <atk>, <armor>, 5)"); // First Combat
-            statement.executeUpdate("insert into creaturetemplate values(57, 'COMMON',   '<creature>', <maxhp>, <atk>, <armor>, 5)"); // Second Combat
-            statement.executeUpdate("insert into creaturetemplate values(58, 'COMMON',   '<creature>', <maxhp>, <atk>, <armor>, 5)"); // 
-            statement.executeUpdate("insert into creaturetemplate values(59, 'UNCOMMON', '<creature>', <maxhp>, <atk>, <armor>, 5)");
-            statement.executeUpdate("insert into creaturetemplate values(60, 'UNCOMMON', '<creature>', <maxhp>, <atk>, <armor>, 5)");
+            statement.executeUpdate("insert into creaturetemplate values(56,    'COMMON',     'Fire Guy',         40,     35,     0,      5)"); // First Combat
+            statement.executeUpdate("insert into creaturetemplate values(57,    'COMMON',     'Seared Sorcerer',  30,     50,     15,     5)"); // Second Combat
+            statement.executeUpdate("insert into creaturetemplate values(58,    'COMMON',     'Flaming Peasant',  25,     30,     5,      5)"); // 
+            statement.executeUpdate("insert into creaturetemplate values(59,    'UNCOMMON',   '<creature>',       <maxhp>, <atk>,  <armor>, 5)");
+            statement.executeUpdate("insert into creaturetemplate values(60,    'UNCOMMON',   '<creature>',       <maxhp>, <atk>,  <armor>, 5)");
 
-            statement.executeUpdate("insert into creaturetemplate values(107, 'BOSS', '<creature>', <maxhp>, <atk>, <armor>, 5)"); // FINAL BOSS
+            statement.executeUpdate("insert into creaturetemplate values(107,   'BOSS',       'Dragon',           160,    25,     15,     5)"); // FINAL BOSS
 
             // The Forgotten Mountain Bosses (Mountain tag: "6")
-            statement.executeUpdate("insert into creaturetemplate values(51, 'BOSS',   'Denial', <maxhp>, <atk>, <armor>, 6)"); // First Combat
-            statement.executeUpdate("insert into creaturetemplate values(52, 'BOSS',   'Anger', <maxhp>, <atk>, <armor>, 6)"); // Second Combat
-            statement.executeUpdate("insert into creaturetemplate values(53, 'BOSS',   'Fault', <maxhp>, <atk>, <armor>, 6)"); // Third Combat
-            statement.executeUpdate("insert into creaturetemplate values(54, 'BOSS', 'Guilt', <maxhp>, <atk>, <armor>, 6)"); // Fourth Combat
-            statement.executeUpdate("insert into creaturetemplate values(55, 'BOSS', 'Death', <maxhp>, <atk>, <armor>, 6)"); // Fifth Combat // (Skill: Hits player with 50% of their attack value. (Mana Req: 6), (Cooldown: 12))
+            statement.executeUpdate("insert into creaturetemplate values(51,    'BOSS',       'Denial',           <maxhp>, <atk>,  <armor>, 6)"); // First Combat
+            statement.executeUpdate("insert into creaturetemplate values(52,    'BOSS',       'Anger',            <maxhp>, <atk>,  <armor>, 6)"); // Second Combat
+            statement.executeUpdate("insert into creaturetemplate values(53,    'BOSS',       'Fault',            <maxhp>, <atk>,  <armor>, 6)"); // Third Combat
+            statement.executeUpdate("insert into creaturetemplate values(54,    'BOSS',       'Guilt',            <maxhp>, <atk>,  <armor>, 6)"); // Fourth Combat
+            statement.executeUpdate("insert into creaturetemplate values(55,    'BOSS',       'Death',            <maxhp>, <atk>,  <armor>, 6)"); // Fifth Combat // (Skill: Hits player with 50% of their attack value. (Mana Req: 6), (Cooldown: 12))
 
-            statement.executeUpdate("insert into creaturetemplate values(106, 'BOSS', 'Unspeakable Horror', <maxhp>, <atk>, <armor>, 6)"); // FINAL BOSS
+            statement.executeUpdate("insert into creaturetemplate values(106,   'BOSS',       'Unspeakable Horror', <maxhp>, <atk>,  <armor>, 6)"); // FINAL BOSS
 
             // The Forlorn Citadel Bosses (Citadel tag: "7")
-            statement.executeUpdate("insert into creaturetemplate values(56, 'BOSS',   '<creature>', <maxhp>, <atk>, <armor>, 7)"); // First Combat
-            statement.executeUpdate("insert into creaturetemplate values(57, 'BOSS',   '<creature>', <maxhp>, <atk>, <armor>, 7)"); // Second Combat
-            statement.executeUpdate("insert into creaturetemplate values(58, 'BOSS',   '<creature>', <maxhp>, <atk>, <armor>, 7)"); // 
-            statement.executeUpdate("insert into creaturetemplate values(59, 'BOSS', '<creature>', <maxhp>, <atk>, <armor>, 7)");
-            statement.executeUpdate("insert into creaturetemplate values(60, 'BOSS', '<creature>', <maxhp>, <atk>, <armor>, 7)");
+            statement.executeUpdate("insert into creaturetemplate values(56,    'BOSS',       'Forlorn Knight',   55,     35,     25,     7)"); // First Combat
+            statement.executeUpdate("insert into creaturetemplate values(57,    'BOSS',       'Forlorn Cavalry',  40,     50,     10,     7)"); // Second Combat
+            statement.executeUpdate("insert into creaturetemplate values(58,    'BOSS',       'Wretch',           60,     30,     0,      7)"); // 
+            statement.executeUpdate("insert into creaturetemplate values(59,    'BOSS',       '<creature>',       <maxhp>, <atk>,  <armor>, 7)");
+            statement.executeUpdate("insert into creaturetemplate values(60,    'BOSS',       '<creature>',       <maxhp>, <atk>,  <armor>, 7)");
 
-            statement.executeUpdate("insert into creaturetemplate values(107, 'BOSS', '<creature>', <maxhp>, <atk>, <armor>, 7)"); // FINAL BOSS
+            statement.executeUpdate("insert into creaturetemplate values(107,   'BOSS',       '<creature>',       <maxhp>, <atk>,  <armor>, 7)"); // FINAL BOSS
             
             // ------------------------------
 
