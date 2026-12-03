@@ -1,3 +1,4 @@
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Random;
@@ -54,7 +55,13 @@ public class Game {
                 (String) playerStats[4]
             );
         //player = new Player(100, 10, 5, 1, characterName);
-        player.setCurrentLocation(createLocations());
+        try {
+        player.setCurrentLocation(GameApi.LocationRepository.loadWorld().get(1));
+        } // Sets player in the forest, the first zone of the game.
+        catch (SQLException e) {
+        throw new IllegalStateException("Could not load locations", e);
+        } // Happens if an error occurs during loading.
+
         player.setSkillTree(createPlayerSkillTree());
         // the root skill starts unlocked, so add it to the list the player picks from in combat
         player.getUnlockedSkills().add(player.getSkillTree().getRoot().getSkill());
@@ -79,10 +86,7 @@ public class Game {
 
 
 
-    /**
-     * creates several test locations to make sure they work
-     * TODO: replace with a function that gets the locations from the database
-     */
+/* OLD CODE, SAVED IN CASE THERES AN ERROR BEFORE PRESENTATION
     private static Location createLocations()
     {
         Creature goblin = new Creature("Goblin", 30, 6, 0);
@@ -118,6 +122,7 @@ public class Game {
 
         return forest;
     }
+            */
 
 
     /**
