@@ -75,7 +75,6 @@ public final class GameApi {
     public static final class CreatureTemplateRepository {
         private CreatureTemplateRepository() {
         }
-        // TODO: Load creature templates, filtered by location when needed.
         public static void loadInto(Map<Integer, Location> locations)
             throws SQLException {
         String sql =
@@ -88,7 +87,7 @@ public final class GameApi {
 
             while (results.next()) {
                 String rarityValue = results.getString("rarity");
-                // Boss encounters are intentionally excluded from regular random spawns for now. TODO
+                // Boss encounters are intentionally excluded from regular random spawns for now.
                 if ("BOSS".equalsIgnoreCase(rarityValue.trim())) {
                     continue;
                 }
@@ -105,7 +104,7 @@ public final class GameApi {
 
                 Location.Rarity rarity;
                 try {
-                    rarity = Location.Rarity.valueOf(rarityValue.trim());
+                    rarity = Location.Rarity.fromDatabaseValue(rarityValue);
                 } catch (IllegalArgumentException e) {
                     throw new SQLException("Unknown creature rarity: " + rarityValue, e);
                 }

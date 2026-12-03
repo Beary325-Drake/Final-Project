@@ -23,13 +23,18 @@ public class Location {
     private final ArrayList<Location> nextLocations = new ArrayList<>();
     private String name;
     private String description;
+    private final int encounterCount;
 
-    public Location(String name, String description) {
+    public Location(String name, String description, int encounterCount) {
         setName(name);
         setDescription(description);
+        this.encounterCount = encounterCount;
         for (Rarity rarity : Rarity.values()) {
             spawnPools.put(rarity, new ArrayList<>());
         }
+    }
+    public int getEncounterCount() {
+    return encounterCount;
     }
 
     /**
