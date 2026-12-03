@@ -245,7 +245,7 @@ public class GameDatabase {
             statement.executeUpdate("insert into creaturetemplate values(29, 'RARE',       'Snowstorm',        200,  2,  0, 3)");  // Low % Chance
             statement.executeUpdate("insert into creaturetemplate values(30, 'ULTRA_RARE', 'Wendigo',          200,  10, 2, 3)");  // Very Low % chance (Self heal passive skill)
 
-            statement.executeUpdate("insert into creaturetemplate values(103, 'BOSS', 'The Winter Shogun', 150, 20, 5, 3)"); // BOSS ''
+            statement.executeUpdate("insert into creaturetemplate values(103, 'BOSS', 'The Winter Shogun', 150, 20, 5, 3)"); // BOSS 
             /* TODO: Finish the creature templates.
 
             // Cavern monsters (Cave tag: "4")
@@ -269,7 +269,7 @@ public class GameDatabase {
             statement.executeUpdate("insert into creaturetemplate values(59,    'UNCOMMON',   '<creature>',       <maxhp>, <atk>,  <armor>, 5)");
             statement.executeUpdate("insert into creaturetemplate values(60,    'UNCOMMON',   '<creature>',       <maxhp>, <atk>,  <armor>, 5)");
 
-            statement.executeUpdate("insert into creaturetemplate values(107,   'BOSS',       'Dragon',           160,    25,     15,     5)"); // FINAL BOSS
+            statement.executeUpdate("insert into creaturetemplate values(107,   'BOSS',       'Dragon',           160,    25,     15,     5)"); // BOSS
 
             // The Forgotten Mountain Bosses (Mountain tag: "6")
             statement.executeUpdate("insert into creaturetemplate values(51,    'BOSS',       'Denial',           <maxhp>, <atk>,  <armor>, 6)"); // First Combat
