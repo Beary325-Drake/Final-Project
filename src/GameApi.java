@@ -90,7 +90,7 @@ public final class GameApi {
                 // Boss encounters are intentionally excluded from regular random spawns for now.
                 if ("BOSS".equalsIgnoreCase(rarityValue.trim())) {
                     continue;
-                }
+                } // This exclusion should be removed when boss implementation is adjusted and finished.
 
                 int locationId = results.getInt("location_id");
                 Location location = locations.get(locationId);
