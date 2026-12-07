@@ -46,7 +46,7 @@ public class Effect
 
             case Skill.SkillType.STRENGTH:
             {
-                target.setDamage(target.getDamage() + strength);
+                target.setBonusDamage(target.getBonusDamage() + strength);
                 break;
             }
         }

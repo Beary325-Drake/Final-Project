@@ -147,8 +147,9 @@ public class Skill
         {
             case SkillType.ATTACK:
             {
-                target.setHealth(target.getHealth() - power);
-                System.out.println(user.getName() + " attacks the " + target.getName() + ", dealing " + power + " damage!");
+                int finalDamage = Math.max(power + user.getBonusDamage() - target.getArmor(), 0);
+                target.setHealth(target.getHealth() - finalDamage);
+                System.out.println(user.getName() + " attacks the " + target.getName() + ", dealing " + finalDamage + " damage!");
                 break;
             }
 

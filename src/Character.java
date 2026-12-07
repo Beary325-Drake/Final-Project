@@ -33,6 +33,7 @@ public abstract class Character
      * the base damage this character deals 
      */
     private int damage;
+    private int bonusDamage;
     private boolean isAlive;
     private boolean isDefending;
     private String name;
@@ -169,6 +170,16 @@ public abstract class Character
     public void setDamage(int damage)
     {
         this.damage = damage;
+    }
+
+    public int getBonusDamage()
+    {
+        return bonusDamage;
+    }
+
+    public void setBonusDamage(int damage)
+    {
+        this.bonusDamage = damage;
     }
 
     public boolean isAlive()
