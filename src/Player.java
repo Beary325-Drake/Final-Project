@@ -76,7 +76,7 @@ public class Player extends Character
     {
         if (isAlive())
         {
-            System.out.println("You died");
+            System.out.println(getName() + " died!");
         }
         this.setAlive(false);
     }
@@ -98,11 +98,11 @@ public class Player extends Character
                         skillPoints -= 1;
                         node.setUnlocked(true);
                         getUnlockedSkills().add(skill);
-                        System.out.println("You have unlocked " + skill.getName() + ", and now have " + skillPoints + " skill points");
+                        System.out.println(getName() + " has unlocked " + skill.getName() + ", and now has " + skillPoints + " skill points");
                     }
                     else
                     {
-                        System.out.println("Too few skill points");
+                        System.out.println(getName() + " has too few skill points");
                     }
                 }
                 else
@@ -112,18 +112,18 @@ public class Player extends Character
             }
             else
             {
-                System.out.println("cannot learn that skill yet");
+                System.out.println("Cannot learn that skill yet");
             }
         }
     }
 
     public void printSkillOptions()
     {
-        System.out.println("Select one of the following skills: ");
+        System.out.println("-= Select one of the following skills. =-");
         int count = 1;
         for (Skill skill : getUnlockedSkills())
         {
-            System.out.println(count + ".   " + skill.getName() + "     Cost: " + skill.getCost() + "   Cooldown: " + skill.getCooldown());;
+            System.out.println(count + ".   " + skill.getName() + "             Cost: " + skill.getCost() + "   Cooldown: " + skill.getCooldown());;
             count += 1;
         }
     }
@@ -159,7 +159,7 @@ public class Player extends Character
         {
             while (true)
             {
-                System.out.println("Select one of the following skills to unlock:");
+                System.out.println("-= Select one of the following skills to unlock. =-");
 
 
                 int counter = 1;
@@ -175,7 +175,6 @@ public class Player extends Character
                 {
                     Skill chosenSkill = canUnlock.get(choice - 1).getSkill();
                     unlockSkill(chosenSkill);
-                    System.out.println(chosenSkill.getName() + " is now unlocked!");
                     break;
                 }
                 System.out.println("Input out of bounds");

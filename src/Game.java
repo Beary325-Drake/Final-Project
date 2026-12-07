@@ -20,9 +20,9 @@ public class Game {
         while (running) 
         {
             System.out.println("=== Main Menu === ");
+            System.out.println("Please select an option: ");
             System.out.println("1. Play");
             System.out.println("2. Quit");
-            System.out.println("Please select an option: ");
             String menuSelection = input.next();
             switch (menuSelection) 
             {
@@ -44,7 +44,7 @@ public class Game {
      * starts up the game with a new player, currently puts you straight into combat
      */
     private static void play () {
-        System.out.println("What is the name of your hero: ");
+        System.out.println("-= Enter the name of your hero. =-");
         String characterName = input.next().trim();
         Object[] playerStats = GameApi.PlayerRepository.getPlayerById(1);
         player = new Player(
@@ -52,7 +52,7 @@ public class Game {
                 (int) playerStats[1],
                 (int) playerStats[2],
                 (int) playerStats[3],
-                (String) playerStats[4]
+                (String) characterName
             );
         //player = new Player(100, 10, 5, 1, characterName);
         try {
@@ -68,13 +68,13 @@ public class Game {
         while (true)
             {
                 player.setMana(player.getMaxMana());
-                for (int i = 0; i < 8; i++)
+                for (int i = 0; i < 4; i++)
                 {
-                    combat((i / 3) + 1);
+                    combat((i / 4) + 1);
                 }
                 if (player.getCurrentLocation().getLocations().size() == 0)
                 {
-                    System.out.println("You have reached all locations, good job " + player.getName());
+                    System.out.println("Game complete! " + player.getName() + " has reached every location and killed every enemy, thanks for playing!");
                     break;
                 }    
                 if (player.isAlive())
@@ -170,23 +170,41 @@ public class Game {
         return new SkillTree(root);
     }
 
+    public static boolean ranAway = false;
+
     /**
      * initiates combat with some number of enemies
      */
     private static void combat(int enemyCount)
     {
+        int turns = 1;
+        if (!player.isAlive())
+        {
+            return;
+        }
+        System.out.println(" ");
         System.out.println("Combat has begun!");
         createEnemies(enemyCount);
         while (player.isAlive() && enemyList.size() > 0)
         {
+            ranAway = false;
+            System.out.println("Begining combat turn #" + turns + "!");
             combatTurn();
+            turns += 1; 
         }
-        System.out.println("Combat is finished!");
         if (player.isAlive())
-        {
-            System.out.println("You gain 1 skill point!");
-            player.setSkillPoints(player.getSkillPoints() + 1);
-            player.levelUp(input);
+            {
+            if (!ranAway)
+            {
+                System.out.println("=== " + player.getName() + " is victorious! ===");
+                System.out.println(player.getName() + " gains 1 skill point!");
+                player.setSkillPoints(player.getSkillPoints() + 1);
+                player.levelUp(input);
+            }
+            else
+            {
+                System.out.println("=== " + player.getName() + " ran away, gaining no skill points! ===");
+            }
         }           
     }
 
@@ -215,7 +233,9 @@ public class Game {
                 System.out.println("Turn is over.");
                 if (!player.isAlive())
                 {
-                    System.out.println("You are slain in battle. . .");
+                    System.out.println(player.getName() + " is slain in battle. . .");
+                    System.out.println("=== Game over! ===");
+                    System.out.println(" ");
                 }
                 // Turn Order: Enemy damages player. On fatal blow the player dies, and combat breaks
                 break;
@@ -223,23 +243,32 @@ public class Game {
             case "2":
             {
                 Random rand = new Random();
-                System.out.println("You attempt to flee...");
+                System.out.println(player.getName() + " attempts to flee...");
                 if (rand.nextInt(10) > 6)
                 {
                     enemyList.removeAll(enemyList);
-                    System.out.println("And succeed!"); 
+                    System.out.println("And succeeds!"); 
+                    ranAway = true;
                 }
                 else
                 {
-                    System.out.println("And fail!");
+                    System.out.println("And fails!");
                     enemyTurn();
                     break;
                 }
+
+                if (!player.isAlive())
+                {
+                    System.out.println(player.getName() + " is slain in battle. . .");
+                    System.out.println("=== Game over! ===");
+                    System.out.println(" ");
+                }
+
                 break;
             }
             default:
             {
-                System.out.println("Invalid choice. Please select: '1' or '2' ");
+                System.out.println("Please enter an integer:");
                 break;
             }
 
@@ -268,12 +297,12 @@ public class Game {
                 }
                 else
                 {
-                    System.out.println("Chosen skill is on cooldown");
+                    System.out.println(chosenSkill.getName() + " is on cooldown.");
                 }
             }
             else
             {
-                System.out.println("Choice out of bounds, choose again");
+                System.out.println("Index out of bounds, choose again.");
             }
         }
 
@@ -314,10 +343,10 @@ public class Game {
      */
     private static void printCombatants()
     {
-        System.out.println(player.getName() + " HP: " + player.getHealth() + "  MANA: " + player.getMana());
+        System.out.println(player.getName() + "     HP: " + player.getHealth() + "  MANA: " + player.getMana());
         for (Creature enemy : enemyList)
         {
-            System.out.println(enemy.getName() + "  HP: " + enemy.getHealth());
+            System.out.println(enemy.getName() + "      HP: " + enemy.getHealth());
         }
     }
 

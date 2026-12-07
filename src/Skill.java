@@ -163,7 +163,7 @@ public class Skill
             case SkillType.MAXHEALTH:
             {
                 user.addEffect(new Effect(duration, power, type));
-                System.out.println(user.getName() + " gains " + power + "  maximum health for " + duration + " turns!");
+                System.out.println(user.getName() + " gains " + power + " maximum health for " + duration + " turns!");
                 break;
             }
 
