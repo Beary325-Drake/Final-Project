@@ -203,6 +203,7 @@ public class GameDatabase {
 
             // Forest monsters (Forest tag: "1")            
 
+            //                                                          ID   RARITY        NAME               HP   ATK.  AMR. Lo.  
             statement.executeUpdate("insert into creaturetemplate values(1, 'COMMON',     'Goblin',           30,   5,    0,  1)"); // High % chance
             statement.executeUpdate("insert into creaturetemplate values(2, 'COMMON',     'Faeling',          25,   10,   0,  1)"); // High % chance (heal skill?)
             statement.executeUpdate("insert into creaturetemplate values(3, 'COMMON',     'Wolf',             30,   8,    0,  1)"); // High % chance
