@@ -23,7 +23,7 @@ public class InputHelper
             {
                 // throw away the bad input so the scanner doesn't keep reading it
                 keyboard.nextLine();
-                System.out.println("Please enter an integer:");
+                System.out.println("Invalid input.");
             }
         }
     }

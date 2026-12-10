@@ -20,7 +20,7 @@ public class Game {
         while (running) 
         {
             System.out.println("=== Main Menu === ");
-            System.out.println("Please select an option: ");
+            System.out.println("-= Select an option. =-");
             System.out.println("1. Play");
             System.out.println("2. Quit");
             String menuSelection = input.next();
@@ -34,7 +34,7 @@ public class Game {
                     System.out.println("Thank you for playing!");
                     break;
                 default:
-                    System.out.println("Please enter an integer:");
+                    System.out.println("Invalid input.");
             }
         }
         input.close();
@@ -268,7 +268,7 @@ public class Game {
             }
             default:
             {
-                System.out.println("Please enter an integer:");
+                System.out.println("-= Enter an integer. =-");
                 break;
             }
 
@@ -343,10 +343,10 @@ public class Game {
      */
     private static void printCombatants()
     {
-        System.out.println(player.getName() + "     HP: " + player.getHealth() + "  MANA: " + player.getMana());
+        System.out.printf("%-15s %-15s %n", player.getName(), "HP: " + player.getHealth());
         for (Creature enemy : enemyList)
         {
-            System.out.println(enemy.getName() + "      HP: " + enemy.getHealth());
+            System.out.printf("%-15s %-15s %n", enemy.getName(), "HP: " + enemy.getHealth());
         }
     }
 

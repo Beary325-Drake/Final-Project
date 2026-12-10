@@ -120,10 +120,12 @@ public class Player extends Character
     public void printSkillOptions()
     {
         System.out.println("-= Select one of the following skills. =-");
+        System.out.println("Current mana: " + getMana());
         int count = 1;
         for (Skill skill : getUnlockedSkills())
         {
-            System.out.println(count + ".   " + skill.getName() + "             Cost: " + skill.getCost() + "   Cooldown: " + skill.getCooldown());;
+            //System.out.println(count + ".   " + skill.getName() + "             Cost: " + skill.getCost() + "   Cooldown: " + skill.getCooldown());;
+            System.out.printf("%-2s  %-20s %-10s %-10s %n", count + ".", skill.getName(), "Cost: " + skill.getCost(), "Cooldown: " + skill.getCooldown());
             count += 1;
         }
     }
@@ -193,14 +195,25 @@ public class Player extends Character
      */
     public void progressLocation(Scanner keyboard)
     {
-        System.out.println("Choose what location to move to:");
         if (currentLocation.getLocations().size() > 0)
-        {
+            {
+            System.out.println("-= Select what location to move to. =-");
             int counter = 1;
             for (Location location : currentLocation.getLocations())
             {
                 System.out.println(counter + ". " + location.getName());
                 counter += 1;
+            }
+            int choice = InputHelper.readInt(keyboard);
+            if (choice > 0 && choice <= currentLocation.getLocations().size())
+            {
+                setCurrentLocation(currentLocation.getLocations().get(choice - 1));
+                System.out.println("You have moved to " + currentLocation.getName() + "!");
+                System.out.println(currentLocation.getDescription());
+            }
+            else
+            {
+                System.out.println("Invalid input.");
             }
         }
         else
@@ -208,17 +221,6 @@ public class Player extends Character
             System.out.println("No more locations, you have completed the game!");
         }
 
-        int choice = InputHelper.readInt(keyboard);
-        if (choice > 0 && choice <= currentLocation.getLocations().size())
-        {
-            setCurrentLocation(currentLocation.getLocations().get(choice - 1));
-            System.out.println("You have moved to " + currentLocation.getName() + "!");
-            System.out.println(currentLocation.getDescription());
-        }
-        else
-        {
-            System.out.println("Index out of bounds");
-        }
 
     }
 
